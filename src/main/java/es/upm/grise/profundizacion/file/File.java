@@ -11,76 +11,75 @@ public class File {
     private FileType type;
     private List<Character> content;
 
-	/*
-	 * Constructor
-	 */
+    /*
+     * Constructor
+     */
     public File() {
 
         this.content = new ArrayList<Character>();
-        
+
     }
 
-	/*
-	 * Method to test
-	 */
+    /*
+     * Method to test
+     */
     public void addProperty(char[] newcontent) throws InvalidContentException, WrongFileTypeException {
 
         if (newcontent == null) {
-        	
+
             throw new InvalidContentException();
-            
+
         }
 
         if (type == FileType.IMAGE) {
-        	
+
             throw new WrongFileTypeException();
-            
+
         }
 
         for (char c : newcontent) {
-        	
+
             this.content.add(c);
-            
+
         }
     }
 
-	/*
-	 * Method to test
-	 */
+    /*
+     * Method to test
+     */
     public long getCRC32() {
-    	
+
         if (this.content.isEmpty()) {
-        	
             return 0L;
-            
         }
 
-        byte[] bytes = new byte[content.size()];
+        byte[] bytes = new byte[content.size() * 2];
+
         for (int i = 0; i < content.size(); i++) {
-        	
             char c = content.get(i);
+
+            // MSB
             bytes[i * 2] = (byte) ((c >>> 8) & 0xFF);
+            // LSB
             bytes[i * 2 + 1] = (byte) (c & 0xFF);
-            
         }
-        
+
         return new FileUtils().calculateCRC32(bytes);
     }
-    
-    
-	/*
-	 * Setters/getters
-	 */
+
+    /*
+     * Setters/getters
+     */
     public void setType(FileType type) {
-    	
-    	this.type = type;
-    	
+
+        this.type = type;
+
     }
-    
+
     public List<Character> getContent() {
-    	
-    	return content;
-    	
+
+        return content;
+
     }
-    
+
 }
