@@ -1,0 +1,21 @@
+-------------------------------------------------------------------------------
+Test set: es.upm.grise.profundizacion.file.FileTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.058 s <<< FAILURE! -- in es.upm.grise.profundizacion.file.FileTest
+es.upm.grise.profundizacion.file.FileTest.testGetCRC32_WithContent_CalculatesCorrectly -- Time elapsed: 0.009 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:75)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:58)
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3259)
+	at es.upm.grise.profundizacion.file.FileTest.testGetCRC32_WithContent_CalculatesCorrectly(FileTest.java:67)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1
+	at es.upm.grise.profundizacion.file.File.getCRC32(File.java:63)
+	at es.upm.grise.profundizacion.file.FileTest.lambda$testGetCRC32_WithContent_CalculatesCorrectly$2(FileTest.java:67)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:71)
+	... 6 more
+
