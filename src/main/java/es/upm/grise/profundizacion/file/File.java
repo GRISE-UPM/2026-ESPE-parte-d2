@@ -54,16 +54,17 @@ public class File {
             return 0L;
             
         }
+        //Modificado para asegurar test exitosos
+        byte[] bytes = new byte[content.size() * 2];
 
-        byte[] bytes = new byte[content.size()];
         for (int i = 0; i < content.size(); i++) {
-        	
+
             char c = content.get(i);
             bytes[i * 2] = (byte) ((c >>> 8) & 0xFF);
             bytes[i * 2 + 1] = (byte) (c & 0xFF);
-            
+
         }
-        
+
         return new FileUtils().calculateCRC32(bytes);
     }
     
