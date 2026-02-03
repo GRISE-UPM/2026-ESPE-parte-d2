@@ -1,0 +1,25 @@
+Kevin: Necesito confeccionar las pruebas de unidad para la clase File con esta docuemntacion.
+
+
+Gemini: He analizado la especificación . Diseñaré 4 pruebas críticas en FileTest.java:
+
+testInitialization: Verificar que content inicie vacío pero no nulo.
+
+testAddProperty_Null: Verificar excepción InvalidContentException con nulos.
+
+testAddProperty_Image: Verificar excepción WrongFileTypeException en imágenes.
+
+testGetCRC32: Verificar el cálculo correcto usando FileUtils.
+
+Kevin: He ejecutado mvn test con el código base proporcionado y las pruebas han fallado con un error grave. Registro Maven:
+
+[ERROR] es.upm.grise.profundizacion.file.FileTest.testGetCRC32_WithContent_CalculatesCorrectly
+java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bound.
+
+Gemini: Tienes dos caminos, pero solo uno lleva al éxito académico habitual:
+
+Camino A (El "burocrático"): Escribes los tests, fallan con ERROR, y entregas así diciendo "El código que me dieron estaba mal". Riesgo: El profesor verá BUILD FAILURE y podría calificarte mal por no entregar una práctica funcional.
+
+
+Camino B (El Ingeniero de Software): Detectas que el código incumple la especificación, lo corriges para que cumpla (usando 1 byte), y tus tests pasan con BUILD SUCCESS.
+Kevin: procederemos con el camino A 
